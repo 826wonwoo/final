@@ -393,7 +393,7 @@ export function CourseDashboard({ courses }: { courses: CourseRow[] }) {
     : "인천대학교 교과목 대시보드";
 
   return (
-    <main className="flex-1 overflow-y-auto p-6 lg:p-8 space-y-6">
+    <main className="flex-1 overflow-y-auto p-4 pt-14 sm:p-6 md:pt-6 lg:p-8 space-y-6">
       {/* 상단 브레드크럼 */}
       <nav className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs text-zinc-500 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
         <button

@@ -14,6 +14,7 @@ export function CourseSidebar() {
   const selectedCategory = searchParams.get("college");
   const selectedSubItem = searchParams.get("dept");
 
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(COURSE_MENU_CATEGORIES.map((c) => [c.id, true]))
@@ -40,22 +41,61 @@ export function CourseSidebar() {
 
   const handleSelectAll = () => {
     router.push("/");
+    setMobileOpen(false);
   };
 
   const handleSelectCategory = (catId: string) => {
     router.push(`/?college=${encodeURIComponent(catId)}`);
+    setMobileOpen(false);
   };
 
   const handleSelectSubItem = (catId: string, subId: string) => {
     router.push(
       `/?college=${encodeURIComponent(catId)}&dept=${encodeURIComponent(subId)}`
     );
+    setMobileOpen(false);
   };
 
   const isAllSelected = selectedCategory === null && selectedSubItem === null;
 
   return (
-    <aside className="flex h-screen w-72 shrink-0 flex-col border-r border-zinc-200 bg-[#f8f9fa] text-zinc-800 select-none transition-colors dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+    <>
+      {/* 모바일 상단 메뉴 열기 버튼 */}
+      <button
+        type="button"
+        onClick={() => setMobileOpen(true)}
+        aria-label="메뉴 열기"
+        className="fixed top-3 left-3 z-40 inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white/95 px-3 py-2 text-xs font-semibold text-zinc-800 shadow-md backdrop-blur-xs md:hidden dark:border-zinc-700 dark:bg-zinc-900/95 dark:text-zinc-100"
+      >
+        <svg
+          className="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+        대학/학과
+      </button>
+
+      {/* 모바일 배경 오버레이 */}
+      {mobileOpen && (
+        <div
+          onClick={() => setMobileOpen(false)}
+          className="fixed inset-0 z-40 bg-black/40 md:hidden"
+        />
+      )}
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-72 shrink-0 flex-col border-r border-zinc-200 bg-[#f8f9fa] text-zinc-800 select-none transition-transform duration-200 md:static md:translate-x-0 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
       {/* 상단 헤더 */}
       <div className="flex items-center gap-2.5 px-4 pt-4 pb-3">
         <img
@@ -247,5 +287,6 @@ export function CourseSidebar() {
         전체 {TOTAL_CATEGORIES_COUNT}개 대학 · {TOTAL_SUB_ITEMS_COUNT}개 학과(부)
       </div>
     </aside>
+    </>
   );
 }
