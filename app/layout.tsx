@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { CourseSidebar } from "@/components/course-sidebar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +25,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex bg-[#f4f5f7] text-zinc-900 transition-colors dark:bg-zinc-950 dark:text-zinc-100">
+        <Suspense
+          fallback={
+            <aside className="h-screen w-72 shrink-0 border-r border-zinc-200 bg-[#f8f9fa] dark:border-zinc-800 dark:bg-zinc-900" />
+          }
+        >
+          <CourseSidebar />
+        </Suspense>
+        <div className="flex-1 min-w-0 flex flex-col">{children}</div>
+      </body>
     </html>
   );
 }
